@@ -3,8 +3,10 @@ import {
   ArrowRight,
   BarChart3,
   Bot,
+  ExternalLink,
   FileSearch,
   GraduationCap,
+  MessageSquareCode,
   ShieldCheck,
   Video,
   Workflow,
@@ -16,24 +18,37 @@ export type ProjectKind = "Client Build" | "Personal Project" | "Demo";
 
 type ProjectAccent = "cyan" | "emerald" | "purple" | "sky";
 
+export interface ProjectDemoLink {
+  label: string;
+  url: string;
+  variant?: "primary" | "secondary";
+}
+
 interface Project {
   id: string;
   projectType?: ProjectKind;
+  statusBadge?: string;
   hidden?: boolean;
   category: string[];
+  categoryTags?: string[];
   tag: string;
   type: string;
   title: string;
+  modalTitle?: string;
   compactSubtitle: string;
   accent: ProjectAccent;
   description: string;
-  keyResult: string;
+  keyResult?: string;
   stack: string;
-  fullOverview: string;
-  deliverables: string[];
+  fullOverview?: string;
+  problem?: string;
+  solution?: string;
+  deliverables?: string[];
+  features?: string[];
   techTags: string[];
   githubUrl?: string;
   demoPath?: string;
+  demoLinks?: ProjectDemoLink[];
 }
 
 const ACCENT_CARD_STYLES: Record<
@@ -64,6 +79,8 @@ const ACCENT_CARD_STYLES: Record<
 
 function getProjectIcon(id: string) {
   switch (id) {
+    case "applymaster-automation":
+      return MessageSquareCode;
     case "eduguard-campus-ai":
       return GraduationCap;
     case "farm-security-ai":
@@ -90,6 +107,58 @@ interface ProjectsProps {
 }
 
 export const PROJECTS: Project[] = [
+    {
+      id: "applymaster-automation",
+      statusBadge: "Live Working MVP",
+      category: ["agent", "chatbot", "automation"],
+      categoryTags: [
+        "AI Automation",
+        "RAG Chatbot",
+        "Python FastAPI",
+        "Google Gemini",
+        "Google Sheets CRM",
+        "Multimodal AI",
+      ],
+      tag: "Multimodal RAG + Sheets CRM",
+      type: "AI AUTOMATION / RAG",
+      title: "ApplyMaster — 24/7 AI Digital Assistant",
+      modalTitle: "ApplyMaster — 24/7 AI Digital Assistant for Job & Admission Centers",
+      compactSubtitle: "Urdu/English RAG • Voice & Ad Image AI • Sheets CRM",
+      accent: "cyan",
+      description:
+        "Multimodal, RAG-powered AI assistant for job-apply and educational facilitation centers supporting Urdu, Roman Urdu, English, voice notes, job-ad image reading, and Google Sheets CRM sync.",
+      stack: "Python • FastAPI • Google Gemini...",
+      problem:
+        "Local online job-apply centers, composing shops, and educational facilitation centers receive hundreds of repetitive daily student inquiries about job eligibility, deadlines, fees, and required documents—draining staff time and lowering business efficiency.",
+      solution:
+        "Built a multimodal, RAG-powered AI assistant that replies instantly in Urdu, Roman Urdu, and English, reads student voice notes and job advertisement images, calculates government and service fees, and saves serious applicants' details and documents directly into a Google Sheets CRM.",
+      features: [
+        "Real-time Google Sheets knowledge base and lead-capture sync.",
+        "Multimodal AI supporting voice note audio and job-ad image reading.",
+        "Customer self-service web chat and document upload portal.",
+        "Central Ads Feed and automated 9:00 PM daily business summary report.",
+      ],
+      techTags: [
+        "Python",
+        "FastAPI",
+        "Google Gemini Flash API",
+        "Google Sheets & Drive API",
+        "HTML/Tailwind CSS",
+        "Render Cloud Hosting",
+      ],
+      demoLinks: [
+        {
+          label: "Live Customer Portal",
+          url: "https://applymaster-web.onrender.com/chat",
+          variant: "primary",
+        },
+        {
+          label: "Live Admin & CRM Demo",
+          url: "https://applymaster-web.onrender.com/demo",
+          variant: "secondary",
+        },
+      ],
+    },
     {
       id: "eduguard-campus-ai",
       projectType: "Client Build",
@@ -439,13 +508,19 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0B0F17] border border-[#22d3ee]/40 shadow-[0_0_50px_rgba(34,211,238,0.25)] p-6 sm:p-8 flex flex-col gap-6 relative text-slate-100"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-3xl bg-[#0B0F17] border border-[#22d3ee]/40 shadow-[0_0_50px_rgba(34,211,238,0.25)] p-5 sm:p-8 flex flex-col gap-6 relative text-slate-100"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2.5 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
+                  {selectedProject.statusBadge && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      {selectedProject.statusBadge}
+                    </span>
+                  )}
                   {selectedProject.projectType && (
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${PROJECT_KIND_STYLES[selectedProject.projectType]}`}
@@ -453,15 +528,28 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
                       {selectedProject.projectType}
                     </span>
                   )}
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono text-[#22d3ee] border border-[#22d3ee]/40 bg-[#22d3ee]/10 font-medium">
-                    {selectedProject.tag}
-                  </span>
-                  <span className="text-[11px] font-mono text-slate-400 font-semibold tracking-wider uppercase">
-                    {selectedProject.type}
-                  </span>
+                  {selectedProject.categoryTags?.length ? (
+                    selectedProject.categoryTags.map((catTag, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-[#22d3ee] border border-[#22d3ee]/35 bg-[#22d3ee]/10 font-medium"
+                      >
+                        {catTag}
+                      </span>
+                    ))
+                  ) : (
+                    <>
+                      <span className="px-3 py-1 rounded-full text-[11px] font-mono text-[#22d3ee] border border-[#22d3ee]/40 bg-[#22d3ee]/10 font-medium">
+                        {selectedProject.tag}
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400 font-semibold tracking-wider uppercase">
+                        {selectedProject.type}
+                      </span>
+                    </>
+                  )}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight">
-                  {selectedProject.title}
+                <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight break-words">
+                  {selectedProject.modalTitle ?? selectedProject.title}
                 </h3>
               </div>
 
@@ -474,53 +562,90 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
               </button>
             </div>
 
-            {/* In-depth Overview */}
-            <div className="flex flex-col gap-2">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#22d3ee] font-bold">
-                System Architecture &amp; Overview
-              </h4>
-              <p className="text-slate-200 text-sm leading-relaxed font-sans">
-                {selectedProject.fullOverview}
-              </p>
-            </div>
+            {/* Case Study Sections: Problem & Solution OR Overview */}
+            {selectedProject.problem || selectedProject.solution ? (
+              <div className="flex flex-col gap-5">
+                {selectedProject.problem && (
+                  <div className="flex flex-col gap-2">
+                    <h4 className="font-mono text-xs uppercase tracking-wider text-[#22d3ee] font-bold">
+                      The Problem
+                    </h4>
+                    <p className="text-slate-200 text-sm leading-relaxed font-sans break-words">
+                      {selectedProject.problem}
+                    </p>
+                  </div>
+                )}
 
-            {/* Key Deliverables & Technical Highlights */}
-            {selectedProject.deliverables && (
+                {selectedProject.solution && (
+                  <div className="flex flex-col gap-2">
+                    <h4 className="font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold">
+                      The Solution
+                    </h4>
+                    <p className="text-slate-200 text-sm leading-relaxed font-sans break-words">
+                      {selectedProject.solution}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              selectedProject.fullOverview && (
+                <div className="flex flex-col gap-2">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#22d3ee] font-bold">
+                    System Architecture &amp; Overview
+                  </h4>
+                  <p className="text-slate-200 text-sm leading-relaxed font-sans break-words">
+                    {selectedProject.fullOverview}
+                  </p>
+                </div>
+              )
+            )}
+
+            {/* Key Features OR Core Implementation Highlights */}
+            {(selectedProject.features?.length || selectedProject.deliverables?.length) && (
               <div className="flex flex-col gap-2.5">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-[#22d3ee] font-bold">
-                  Core Implementation Highlights
+                  {selectedProject.features?.length
+                    ? "Key Features"
+                    : "Core Implementation Highlights"}
                 </h4>
                 <div className="flex flex-col gap-2">
-                  {selectedProject.deliverables.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                      <span className="text-emerald-400 text-sm mt-0.5 shrink-0">✦</span>
-                      <span>{item}</span>
-                    </div>
-                  ))}
+                  {(selectedProject.features ?? selectedProject.deliverables ?? []).map(
+                    (item, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 break-words"
+                      >
+                        <span className="text-emerald-400 text-sm mt-0.5 shrink-0">✦</span>
+                        <span>{item}</span>
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
             )}
 
             {/* Key Result Badge */}
-            <div className="p-3.5 rounded-2xl bg-[#080B11] border border-emerald-400/50 shadow-[0_0_18px_rgba(52,211,153,0.15)] flex items-center gap-3">
-              <span className="material-symbols-outlined text-emerald-400 text-[22px] shrink-0">
-                check_circle
-              </span>
-              <div className="flex flex-col">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                  Key Result
+            {selectedProject.keyResult && (
+              <div className="p-3.5 rounded-2xl bg-[#080B11] border border-emerald-400/50 shadow-[0_0_18px_rgba(52,211,153,0.15)] flex items-center gap-3">
+                <span className="material-symbols-outlined text-emerald-400 text-[22px] shrink-0">
+                  check_circle
                 </span>
-                <span className="text-emerald-400 font-mono font-bold text-xs sm:text-sm">
-                  {selectedProject.keyResult}
-                </span>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    Key Result
+                  </span>
+                  <span className="text-emerald-400 font-mono font-bold text-xs sm:text-sm break-words">
+                    {selectedProject.keyResult}
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Tech Stack Chips */}
             {selectedProject.techTags && (
               <div className="flex flex-col gap-2">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400 font-bold">
-                  Technologies Used
+                  {selectedProject.features?.length ? "Tech Stack" : "Technologies Used"}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.techTags.map((tech, idx) => (
@@ -536,44 +661,68 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
             )}
 
             {/* Footer Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 border-t border-white/10">
-              {selectedProject.demoPath && (
-                <a
-                  href={selectedProject.demoPath}
-                  onClick={(e) => {
-                    const demoPath = selectedProject.demoPath!;
-                    setSelectedProject(null);
-                    handleDemoNavigation(e, demoPath);
-                  }}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-400/50 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[16px]">play_circle</span>
-                  <span>Interactive Sample Demo</span>
-                  <span>&rarr;</span>
-                </a>
-              )}
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2 border-t border-white/10">
+              {selectedProject.demoLinks?.length ? (
+                selectedProject.demoLinks.map((link, idx) => {
+                  const isPrimary = link.variant !== "secondary";
+                  return (
+                    <a
+                      key={idx}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        isPrimary
+                          ? "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
+                          : "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
+                      }
+                    >
+                      <span>{link.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  );
+                })
+              ) : (
+                <>
+                  {selectedProject.demoPath && (
+                    <a
+                      href={selectedProject.demoPath}
+                      onClick={(e) => {
+                        const demoPath = selectedProject.demoPath!;
+                        setSelectedProject(null);
+                        handleDemoNavigation(e, demoPath);
+                      }}
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-400/50 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">play_circle</span>
+                      <span>Interactive Sample Demo</span>
+                      <span>&rarr;</span>
+                    </a>
+                  )}
 
-              {selectedProject.githubUrl && (
-                <a
-                  href={selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[16px]">terminal</span>
-                  <span>View GitHub Repository</span>
-                  <span>↗</span>
-                </a>
-              )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">terminal</span>
+                      <span>View GitHub Repository</span>
+                      <span>↗</span>
+                    </a>
+                  )}
 
-              <a
-                href="#demo-form"
-                onClick={() => setSelectedProject(null)}
-                className="w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
-              >
-                <span>Request Similar Custom Build</span>
-                <span>&rarr;</span>
-              </a>
+                  <a
+                    href="#demo-form"
+                    onClick={() => setSelectedProject(null)}
+                    className="w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
+                  >
+                    <span>Request Similar Custom Build</span>
+                    <span>&rarr;</span>
+                  </a>
+                </>
+              )}
             </div>
           </div>
         </div>
