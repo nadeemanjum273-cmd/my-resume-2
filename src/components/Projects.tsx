@@ -47,8 +47,10 @@ interface Project {
   features?: string[];
   techTags: string[];
   githubUrl?: string;
+  githubLabel?: string;
   demoPath?: string;
   demoLinks?: ProjectDemoLink[];
+  ctaLabel?: string;
 }
 
 const ACCENT_CARD_STYLES: Record<
@@ -81,6 +83,8 @@ function getProjectIcon(id: string) {
   switch (id) {
     case "applymaster-automation":
       return MessageSquareCode;
+    case "multi-branch-cctv-command-center":
+      return Video;
     case "eduguard-campus-ai":
       return GraduationCap;
     case "farm-security-ai":
@@ -160,9 +164,63 @@ export const PROJECTS: Project[] = [
       ],
     },
     {
+      id: "multi-branch-cctv-command-center",
+      statusBadge: "Live Working Demo / Interactive Prototype",
+      category: ["cctv", "automation"],
+      categoryTags: [
+        "CCTV Surveillance",
+        "Custom Dashboards",
+        "Next.js",
+        "MediaMTX",
+        "RTSP / WebRTC",
+        "Tailscale VPN",
+      ],
+      tag: "Edge-to-Dashboard CCTV Command Center",
+      type: "CCTV SURVEILLANCE & CUSTOM DASHBOARDS",
+      title: "Multi-Branch Retail CCTV Command Center (NADEEM AI)",
+      modalTitle:
+        "Multi-Branch Retail CCTV Command Center — Simulated RTSP Prototype (NADEEM AI)",
+      compactSubtitle: "5-Branch 4×4 Grid • Substream RTSP/WebRTC • 4K LCD Mode",
+      accent: "sky",
+      description:
+        "Centralized web and 4K LCD surveillance dashboard designed for multi-branch retail businesses (e.g., 64–80 Hikvision cameras across 5 sweet shops) unifying existing DVRs and local PCs into a single interface. Runs on simulated RTSP feeds as an interactive prototype.",
+      stack: "Next.js • TypeScript • MediaMTX • FFmpeg...",
+      problem:
+        "Multi-branch retail businesses face major operational friction when monitoring separate DVRs per shop, streaming dozens of live cameras simultaneously over limited store internet bandwidth, and quickly spotting offline or disconnected cameras.",
+      solution:
+        "Built a lightweight Next.js dashboard powered by an Edge-to-Dashboard architecture (MediaMTX + FFmpeg + RTSP Substreams + Tailscale VPN) that delivers a low-bandwidth 4×4 16-camera grid, instant branch switching, and a click-to-zoom focus view. This live Vercel deployment operates as an interactive prototype on simulated RTSP feeds.",
+      features: [
+        "5-Branch Navigation: 16-camera live demo grids on the first two branches, with DVR/RTSP connection setup ready for remaining branches.",
+        "Responsive Grid Switcher (4×4, 3×3, 2×2) and 1-click 4K LCD Fullscreen mode.",
+        "Click-to-Zoom Focus Modal with 1080p Main Stream preview and instant PNG Snapshot download.",
+        "Real-Time Camera Health Monitoring featuring a simulated Offline Alert & Reconnect workflow.",
+        "Phase 2 Ready architecture prepared for future YOLOv8 counter analytics and AI chatbot integration.",
+      ],
+      techTags: [
+        "Next.js (App Router)",
+        "TypeScript",
+        "Tailwind CSS",
+        "MediaMTX",
+        "FFmpeg",
+        "Hikvision RTSP / WebRTC",
+        "Tailscale VPN",
+        "Vercel",
+      ],
+      githubUrl: "https://github.com/nadeemanjum273-cmd/Multi-Branch-camera-Dashboard",
+      githubLabel: "View Source Code",
+      ctaLabel: "Request Custom Setup",
+      demoLinks: [
+        {
+          label: "Launch Live Demo",
+          url: "https://multi-branch-camera-dashboard.vercel.app/",
+          variant: "primary",
+        },
+      ],
+    },
+    {
       id: "eduguard-campus-ai",
       projectType: "Client Build",
-      category: ["agent", "ml", "automation"],
+      category: ["cctv", "agent", "ml", "automation"],
       tag: "CCTV AI + Excel & Supabase Sync",
       type: "COMPUTER VISION",
       title: "EduGuard AI: Smart Campus & Exam Surveillance",
@@ -186,7 +244,7 @@ export const PROJECTS: Project[] = [
     {
       id: "farm-security-ai",
       projectType: "Client Build",
-      category: ["agent", "ml", "automation"],
+      category: ["cctv", "agent", "ml", "automation"],
       tag: "Noise-Filtered CCTV + Excel Sync",
       type: "COMPUTER VISION",
       title: "Smart Commercial, Home & Animal Farm AI Security",
@@ -386,6 +444,7 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
 
   const filterTabs = [
     { id: "all", label: "All Projects" },
+    { id: "cctv", label: "CCTV & Dashboards" },
     { id: "agent", label: "AI Agents" },
     { id: "chatbot", label: "Chatbots" },
     { id: "automation", label: "Automations" },
@@ -662,66 +721,68 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
 
             {/* Footer Action Buttons */}
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2 border-t border-white/10">
-              {selectedProject.demoLinks?.length ? (
-                selectedProject.demoLinks.map((link, idx) => {
-                  const isPrimary = link.variant !== "secondary";
-                  return (
-                    <a
-                      key={idx}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={
-                        isPrimary
-                          ? "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
-                          : "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
-                      }
-                    >
-                      <span>{link.label}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                    </a>
-                  );
-                })
-              ) : (
-                <>
-                  {selectedProject.demoPath && (
-                    <a
-                      href={selectedProject.demoPath}
-                      onClick={(e) => {
-                        const demoPath = selectedProject.demoPath!;
-                        setSelectedProject(null);
-                        handleDemoNavigation(e, demoPath);
-                      }}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-400/50 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">play_circle</span>
-                      <span>Interactive Sample Demo</span>
-                      <span>&rarr;</span>
-                    </a>
-                  )}
-
-                  {selectedProject.githubUrl && (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">terminal</span>
-                      <span>View GitHub Repository</span>
-                      <span>↗</span>
-                    </a>
-                  )}
-
+              {selectedProject.demoLinks?.map((link, idx) => {
+                const isPrimary = link.variant !== "secondary";
+                return (
                   <a
-                    href="#demo-form"
-                    onClick={() => setSelectedProject(null)}
-                    className="w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
+                    key={idx}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      isPrimary
+                        ? "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
+                        : "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
+                    }
                   >
-                    <span>Request Similar Custom Build</span>
-                    <span>&rarr;</span>
+                    <span>{link.label}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                   </a>
-                </>
+                );
+              })}
+
+              {selectedProject.demoPath && (
+                <a
+                  href={selectedProject.demoPath}
+                  onClick={(e) => {
+                    const demoPath = selectedProject.demoPath!;
+                    setSelectedProject(null);
+                    handleDemoNavigation(e, demoPath);
+                  }}
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-400/50 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-[16px]">play_circle</span>
+                  <span>Interactive Sample Demo</span>
+                  <span>&rarr;</span>
+                </a>
+              )}
+
+              {selectedProject.githubUrl && (
+                <a
+                  href={selectedProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#080B11] hover:bg-white/10 text-[#22d3ee] border border-[#22d3ee]/40 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-[16px]">terminal</span>
+                  <span>{selectedProject.githubLabel ?? "View GitHub Repository"}</span>
+                  <span>↗</span>
+                </a>
+              )}
+
+              {(!selectedProject.demoLinks?.length || selectedProject.ctaLabel) && (
+                <a
+                  href="#demo-form"
+                  onClick={() => setSelectedProject(null)}
+                  className={
+                    selectedProject.demoLinks?.length
+                      ? "w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#080B11] hover:bg-white/10 text-emerald-300 border border-emerald-400/40 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
+                      : "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] hover:from-[#38bdf8] hover:to-[#22d3ee] text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
+                  }
+                >
+                  <span>{selectedProject.ctaLabel ?? "Request Similar Custom Build"}</span>
+                  <span>&rarr;</span>
+                </a>
               )}
             </div>
           </div>
