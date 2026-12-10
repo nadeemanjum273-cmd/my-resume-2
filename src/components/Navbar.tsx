@@ -81,8 +81,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onTriggerToast }) => {
                 AVAILABLE
               </span>
             </div>
-            <span className="font-mono text-[9.5px] sm:text-[11px] text-[#22d3ee] font-semibold tracking-wider uppercase truncate">
-              AI CHATBOT SPECIALIST
+            <span className="font-mono text-[9px] sm:text-[10px] text-[#22d3ee] font-semibold tracking-wider uppercase whitespace-nowrap truncate">
+              AI SOLUTIONS &amp; AUTOMATION EXPERT
             </span>
           </div>
         </a>

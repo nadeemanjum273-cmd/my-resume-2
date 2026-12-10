@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp, MessageSquare } from "lucide-react";
 import { GOOGLE_SHEETS_WEBHOOK_URL, SITE_LINKS } from "../data/portfolioConfig";
 
@@ -35,6 +35,26 @@ export const Contact: React.FC<ContactProps> = ({ onTriggerToast }) => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] = useState<FormState | null>(null);
+
+  useEffect(() => {
+    const handlePrefill = (event: Event) => {
+      const customEvent = event as CustomEvent<{ summary?: string }>;
+      const summary = customEvent.detail?.summary;
+      if (!summary) return;
+      setIsSubmitted(false);
+      setErrorMsg(null);
+      setFormData((prev) => ({
+        ...prev,
+        bottleneck: summary,
+      }));
+      if (onTriggerToast) {
+        onTriggerToast("Calculator estimate pre-filled in the inquiry form!");
+      }
+    };
+
+    window.addEventListener("portfolio:prefill-quote", handlePrefill);
+    return () => window.removeEventListener("portfolio:prefill-quote", handlePrefill);
+  }, [onTriggerToast]);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(SITE_LINKS.email);
