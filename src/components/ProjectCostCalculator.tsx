@@ -214,18 +214,18 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
   return (
     <div
       dir={isUr ? "rtl" : "ltr"}
-      className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#080B11]/90 p-4 sm:p-5"
+      className={`flex flex-col gap-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] dark:border-white/10 dark:bg-[#080B11]/90 p-4 sm:p-5 ${isUr ? "font-arabic" : ""}`}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-600 dark:border-cyan-400/30 dark:bg-cyan-500/15 dark:text-cyan-300">
             <Calculator className="h-4 w-4" />
           </div>
           <div>
-            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
+            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
               {isUr ? "پروجیکٹ لاگت کا تخمینہ (PKR)" : "Project Cost Estimator (PKR)"}
             </h4>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#64748B] dark:text-slate-400">
               {isUr
                 ? "اپنی ضرورت کے مطابق سلائیڈر یا آپشن منتخب کریں"
                 : "Adjust parameters below for an instant PKR setup estimate"}
@@ -240,10 +240,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
           {/* Slider 1: Number of Branches (1 to 6) */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-slate-300">
+              <span className="text-[#475569] dark:text-slate-300">
                 {isUr ? "برانچز کی تعداد" : "Number of Branches"}
               </span>
-              <span className="rounded-md border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-0.5 font-bold text-cyan-300">
+              <span className="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-bold text-blue-700 dark:border-cyan-400/40 dark:bg-cyan-500/15 dark:text-cyan-300">
                 {sliderValue}{" "}
                 {isUr
                   ? "برانچز"
@@ -258,9 +258,9 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               max={config.max}
               value={sliderValue}
               onChange={(e) => setSliderValue(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-[#22d3ee]"
+              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800 accent-blue-600 dark:accent-[#22d3ee]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-slate-500">
+            <div className="flex justify-between text-[10px] font-mono text-[#64748B] dark:text-slate-500">
               <span>{config.min}</span>
               <span>{config.max}</span>
             </div>
@@ -269,14 +269,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
           {/* Slider 2: Cameras per Branch (4, 8, 12, 16) + Total Live Cameras Badge */}
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-slate-300">
+              <span className="text-[#475569] dark:text-slate-300">
                 {isUr ? "فی برانچ کیمرے (لائیو گرڈ)" : "Cameras per Branch (Live Grid)"}
               </span>
               <div className="flex items-center gap-2">
-                <span className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 font-bold text-white">
+                <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-bold text-[#0F172A] dark:border-white/15 dark:bg-white/5 dark:text-white">
                   {camerasPerBranch} / {isUr ? "برانچ" : "branch"}
                 </span>
-                <span className="rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 font-bold text-emerald-300">
+                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300">
                   {isUr
                     ? `کل ${totalLiveCameras} لائیو کیمرے`
                     : `${totalLiveCameras} Total Live Cameras`}
@@ -290,9 +290,9 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               step={1}
               value={camerasPerBranchIdx}
               onChange={(e) => setCamerasPerBranchIdx(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-[#22d3ee]"
+              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800 accent-blue-600 dark:accent-[#22d3ee]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-slate-500">
+            <div className="flex justify-between text-[10px] font-mono text-[#64748B] dark:text-slate-500">
               {config.cameraSteps.map((step) => (
                 <span key={step}>{step}</span>
               ))}
@@ -300,18 +300,18 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
           </div>
 
           {/* Toggle: Enable AI Analytics & Per-Camera Training (Phase 2) */}
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-cyan-400/40">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-blue-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-cyan-400/40">
             <input
               type="checkbox"
               checked={toggleAddOn}
               onChange={(e) => setToggleAddOn(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 accent-[#22d3ee]"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 bg-white accent-blue-600 dark:border-white/20 dark:bg-slate-900 dark:accent-[#22d3ee]"
             />
             <div className="flex flex-col gap-0.5 text-xs">
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-[#0F172A] dark:text-white">
                 {isUr ? config.aiToggleLabelUr : config.aiToggleLabelEn}
               </span>
-              <span className="font-mono text-[11px] text-cyan-300">
+              <span className="font-mono text-[11px] text-blue-600 dark:text-cyan-300">
                 {isUr
                   ? "1–2 کیمرے: 3,500/کیمرہ • 3–5: 3,000/کیمرہ • 6+: 2,500/کیمرہ"
                   : "1–2 cams: PKR 3,500/cam • 3–5: PKR 3,000/cam • 6+: PKR 2,500/cam"}
@@ -321,14 +321,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
 
           {/* Conditional Phase 2 AI Camera Controls */}
           {toggleAddOn && (
-            <div className="flex flex-col gap-3 rounded-xl border border-cyan-400/30 bg-cyan-500/[0.06] p-3.5">
+            <div className="flex flex-col gap-3 rounded-xl border border-blue-200 bg-blue-50/70 dark:border-cyan-400/30 dark:bg-cyan-500/[0.06] p-3.5">
               {/* Slider 3: Active AI Cameras to Train */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                  <span className="text-slate-200">
+                  <span className="text-[#0F172A] dark:text-slate-200">
                     {isUr ? "AI ٹریننگ کے لیے فعال کیمرے" : "Active AI Cameras to Train"}
                   </span>
-                  <span className="rounded-md border border-cyan-400/40 bg-cyan-500/20 px-2.5 py-0.5 font-bold text-cyan-300">
+                  <span className="rounded-md border border-blue-200 bg-white px-2.5 py-0.5 font-bold text-blue-700 dark:border-cyan-400/40 dark:bg-cyan-500/20 dark:text-cyan-300">
                     {effectiveAiCameras}{" "}
                     {isUr
                       ? "AI کیمرے"
@@ -343,33 +343,33 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   max={maxAiCameras}
                   value={effectiveAiCameras}
                   onChange={(e) => setAiCamerasCount(Number(e.target.value))}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-[#22d3ee]"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800 accent-blue-600 dark:accent-[#22d3ee]"
                 />
-                <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                <div className="flex justify-between text-[10px] font-mono text-[#64748B] dark:text-slate-400">
                   <span>1</span>
                   <span>{maxAiCameras}</span>
                 </div>
               </div>
 
               {/* Helper Note */}
-              <div className="flex items-start gap-2 rounded-lg bg-[#080B11]/70 px-3 py-2 text-[11px] text-slate-300">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-300" />
+              <div className="flex items-start gap-2 rounded-lg bg-white border border-blue-100 dark:border-0 dark:bg-[#080B11]/70 px-3 py-2 text-[11px] text-[#475569] dark:text-slate-300">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-cyan-300" />
                 <span>{isUr ? config.aiHelperNoteUr : config.aiHelperNoteEn}</span>
               </div>
 
               {/* Checkbox: Custom Object / Angle Model Training (+ PKR 7,500) */}
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-white/10 bg-[#080B11]/60 p-2.5 text-xs transition-colors hover:border-cyan-400/40">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 bg-white p-2.5 text-xs transition-colors hover:border-blue-300 dark:border-white/10 dark:bg-[#080B11]/60 dark:hover:border-cyan-400/40">
                 <input
                   type="checkbox"
                   checked={customTrainingChecked}
                   onChange={(e) => setCustomTrainingChecked(e.target.checked)}
-                  className="mt-0.5 h-3.5 w-3.5 accent-[#22d3ee]"
+                  className="mt-0.5 h-3.5 w-3.5 accent-blue-600 dark:accent-[#22d3ee]"
                 />
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-medium text-white">
+                  <span className="font-medium text-[#0F172A] dark:text-white">
                     {isUr ? config.customTrainingLabelUr : config.customTrainingLabelEn}
                   </span>
-                  <span className="font-mono text-[11px] text-emerald-300">
+                  <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
                     {isUr
                       ? `+ ${formatPkr(config.customTrainingPricePkr)} یکمشت`
                       : `+ ${formatPkr(config.customTrainingPricePkr)} one-time`}
@@ -386,10 +386,10 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-slate-300">
+              <span className="text-[#475569] dark:text-slate-300">
                 {isUr ? "فعال AI کیمروں کی تعداد" : "Active AI Cameras"}
               </span>
-              <span className="rounded-md border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-0.5 font-bold text-cyan-300">
+              <span className="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-bold text-blue-700 dark:border-cyan-400/40 dark:bg-cyan-500/15 dark:text-cyan-300">
                 {sliderValue}{" "}
                 {isUr ? "کیمرے" : sliderValue === 1 ? "Camera" : "Cameras"}
               </span>
@@ -401,26 +401,26 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
               max={config.max}
               value={sliderValue}
               onChange={(e) => setSliderValue(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-[#22d3ee]"
+              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800 accent-blue-600 dark:accent-[#22d3ee]"
             />
-            <div className="flex justify-between text-[10px] font-mono text-slate-500">
+            <div className="flex justify-between text-[10px] font-mono text-[#64748B] dark:text-slate-500">
               <span>{config.min}</span>
               <span>{config.max}</span>
             </div>
           </div>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-cyan-400/40">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-blue-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-cyan-400/40">
             <input
               type="checkbox"
               checked={toggleAddOn}
               onChange={(e) => setToggleAddOn(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-slate-900 accent-[#22d3ee]"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 bg-white accent-blue-600 dark:border-white/20 dark:bg-slate-900 dark:accent-[#22d3ee]"
             />
             <div className="flex flex-col gap-0.5 text-xs">
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-[#0F172A] dark:text-white">
                 {isUr ? config.addOnLabelUr : config.addOnLabelEn}
               </span>
-              <span className="font-mono text-[11px] text-cyan-300">
+              <span className="font-mono text-[11px] text-blue-600 dark:text-cyan-300">
                 {isUr
                   ? `+ PKR ${config.addOnPricePkr.toLocaleString("en-PK")} یکمشت`
                   : `+ PKR ${config.addOnPricePkr.toLocaleString("en-PK")} one-time`}
@@ -443,27 +443,27 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   onClick={() => setSelectedTierId(tier.id)}
                   className={`flex items-center justify-between gap-3 rounded-xl border p-3 text-start transition-all ${
                     isSelected
-                      ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_18px_rgba(34,211,238,0.18)]"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                      ? "border-blue-500 bg-blue-50/70 shadow-sm dark:border-cyan-400 dark:bg-cyan-500/10 dark:shadow-[0_0_18px_rgba(34,211,238,0.18)]"
+                      : "border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25"
                   }`}
                 >
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs sm:text-sm font-bold text-white">
+                      <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white">
                         {isUr ? tier.nameUr : tier.nameEn}
                       </span>
                       {(tier.badgeEn || tier.badgeUr) && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300">
                           <Sparkles className="h-2.5 w-2.5" />
                           {isUr ? tier.badgeUr ?? tier.badgeEn : tier.badgeEn}
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[#64748B] dark:text-slate-400">
                       {isUr ? tier.subtitleUr : tier.subtitleEn}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-xs sm:text-sm font-bold text-cyan-300">
+                  <span className="shrink-0 font-mono text-xs sm:text-sm font-bold text-blue-700 dark:text-cyan-300">
                     {formatPkr(tier.pricePkr)}
                   </span>
                 </button>
@@ -472,7 +472,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
           </div>
 
           <div className="flex flex-col gap-2 pt-1">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] dark:text-slate-400">
               {isUr ? "اختیاری ایڈ آنز" : "Optional Add-ons"}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -483,21 +483,21 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                     key={addOn.id}
                     className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-2.5 text-xs transition-colors ${
                       checked
-                        ? "border-cyan-400/60 bg-cyan-500/10"
-                        : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                        ? "border-blue-400 bg-blue-50/70 dark:border-cyan-400/60 dark:bg-cyan-500/10"
+                        : "border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleTierAddOn(addOn.id)}
-                      className="mt-0.5 h-3.5 w-3.5 accent-[#22d3ee]"
+                      className="mt-0.5 h-3.5 w-3.5 accent-blue-600 dark:accent-[#22d3ee]"
                     />
                     <div className="flex flex-col">
-                      <span className="font-medium text-white">
+                      <span className="font-medium text-[#0F172A] dark:text-white">
                         {isUr ? addOn.labelUr : addOn.labelEn}
                       </span>
-                      <span className="font-mono text-[11px] text-emerald-300">
+                      <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
                         {isUr ? addOn.priceLabelUr : addOn.priceLabelEn}
                       </span>
                     </div>
@@ -521,19 +521,19 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                 onClick={() => setSelectedScopeId(scope.id)}
                 className={`flex items-center justify-between gap-3 rounded-xl border p-3 text-start transition-all ${
                   isSelected
-                    ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_18px_rgba(34,211,238,0.18)]"
-                    : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                    ? "border-blue-500 bg-blue-50/70 shadow-sm dark:border-cyan-400 dark:bg-cyan-500/10 dark:shadow-[0_0_18px_rgba(34,211,238,0.18)]"
+                    : "border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25"
                 }`}
               >
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-xs sm:text-sm font-bold text-white">
+                  <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white">
                     {isUr ? scope.nameUr : scope.nameEn}
                   </span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#64748B] dark:text-slate-400">
                     {isUr ? scope.subtitleUr : scope.subtitleEn}
                   </span>
                 </div>
-                <span className="shrink-0 font-mono text-xs sm:text-sm font-bold text-cyan-300">
+                <span className="shrink-0 font-mono text-xs sm:text-sm font-bold text-blue-700 dark:text-cyan-300">
                   {formatPkr(scope.pricePkr)}
                   {scope.isPlus ? "+" : ""}
                 </span>
@@ -544,19 +544,19 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
       )}
 
       {/* Estimate Output Box */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 dark:border-emerald-400/40 dark:bg-emerald-500/10 p-3.5">
         <div className="flex items-start gap-2.5 min-w-0">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <div className="flex flex-col gap-0.5 min-w-0">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-300">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700/80 dark:text-slate-300">
               {isUr ? "اندازاً لاگت" : "Estimated Setup"}
             </span>
-            <span className="font-mono text-base sm:text-lg font-extrabold text-emerald-300">
+            <span className="font-mono text-base sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
               {primaryPriceDisplay}
             </span>
             <div className="flex flex-col gap-0.5 pt-0.5">
               {breakdownLines.map((line, i) => (
-                <span key={i} className="text-[11px] text-slate-200 leading-snug">
+                <span key={i} className="text-[11px] text-[#0F172A] dark:text-slate-200 leading-snug">
                   • {line}
                 </span>
               ))}
@@ -569,14 +569,14 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3.5 py-1.5 font-mono text-[11px] font-bold text-emerald-300 transition-colors hover:bg-emerald-500/30"
+            className="rounded-full border border-emerald-300 bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-300 dark:hover:bg-emerald-500/30"
           >
             {isUr ? "WhatsApp کوٹ لیں" : "WhatsApp Quote"}
           </a>
           <a
             href="#demo-form"
             onClick={handleBookSetupClick}
-            className="rounded-full bg-[#22d3ee] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#080B11] transition-colors hover:bg-[#38bdf8]"
+            className="rounded-full bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-[#22d3ee] dark:text-[#080B11] dark:hover:bg-[#38bdf8] px-3.5 py-1.5 font-mono text-[11px] font-bold transition-colors"
           >
             {isUr ? "فارم پُر کریں" : "Book Setup"}
           </a>

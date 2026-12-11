@@ -67,8 +67,8 @@ export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
   if (variant === "fixed") {
     // Persistent floating bottom dock
     return (
-      <aside aria-label="Quick Connect Dock" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden md:flex items-center gap-2 p-2 rounded-full bg-black/80 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/90">
-        <span className="text-[11px] font-mono font-bold text-white px-3 uppercase tracking-wider">
+      <aside aria-label="Quick Connect Dock" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden md:flex items-center gap-2 p-2 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-xl dark:shadow-2xl dark:shadow-black/90">
+        <span className="text-[11px] font-mono font-bold text-[#0F172A] dark:text-white px-3 uppercase tracking-wider">
           Direct Connect:
         </span>
         {platforms.map((p) => {
@@ -85,7 +85,7 @@ export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
               className={`relative px-4 py-2 rounded-full text-xs font-mono font-bold flex items-center gap-2 transition-all duration-300 transform ${
                 isHovered
                   ? `scale-105 -translate-y-0.5 ${p.badgeClass} shadow-lg ring-1`
-                  : "bg-white/5 text-white hover:text-emerald-400 border border-white/10"
+                  : "bg-slate-100 text-[#0F172A] hover:text-blue-600 border border-slate-200 dark:bg-white/5 dark:text-white dark:hover:text-emerald-400 dark:border-white/10"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
     );
   }
 
-  // Hero Floating Platform Cards - Crystal Clear Typography
+  // Hero Floating Platform Cards
   return (
     <div className="space-y-3 pt-2">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -113,43 +113,41 @@ export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
               rel="noopener noreferrer"
               onMouseEnter={() => setHoveredPlatform(p.id)}
               onMouseLeave={() => setHoveredPlatform(null)}
-              className={`group relative p-4 rounded-2xl bg-[#0b0d13] border transition-all duration-300 flex items-center justify-between cursor-pointer ${
+              className={`group relative p-4 rounded-2xl bg-white dark:bg-[#0b0d13] border transition-all duration-300 flex items-center justify-between cursor-pointer shadow-sm dark:shadow-none ${
                 p.borderColor
-              } ${p.hoverBg} ${
+              } ${
                 isHovered
-                  ? "border-cyan-400 -translate-y-1 shadow-xl shadow-cyan-950/40"
-                  : "border-slate-700/90"
+                  ? "border-blue-400 dark:border-cyan-400 -translate-y-1 shadow-lg dark:shadow-xl dark:shadow-cyan-950/40"
+                  : "border-slate-200 dark:border-slate-700/90"
               }`}
             >
               <div className="flex items-center gap-3.5 z-10">
                 <div
                   className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border ${
                     isHovered
-                      ? "bg-white text-black border-white shadow-md font-bold scale-105"
-                      : "bg-[#111420] text-cyanGlow border-slate-700"
+                      ? "bg-[#0F172A] text-white border-[#0F172A] dark:bg-white dark:text-black dark:border-white shadow-md font-bold scale-105"
+                      : "bg-slate-50 text-blue-600 border-slate-200 dark:bg-[#111420] dark:text-cyanGlow dark:border-slate-700"
                   }`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
 
-                {/* Crystal Clear High-Contrast Text */}
                 <div className="space-y-0.5">
-                  <div className="font-display font-extrabold text-white text-sm sm:text-base tracking-wide">
+                  <div className="font-display font-extrabold text-[#0F172A] dark:text-white text-sm sm:text-base tracking-wide">
                     {p.name}
                   </div>
-                  <div className="text-xs font-mono font-medium text-slate-300 group-hover:text-cyan-300 transition-colors">
+                  <div className="text-xs font-mono font-medium text-[#64748B] group-hover:text-blue-600 dark:text-slate-300 dark:group-hover:text-cyan-300 transition-colors">
                     {p.value}
                   </div>
                 </div>
               </div>
 
-              {/* Crisp Action Pill Badge */}
               <div className="z-10 flex items-center gap-1">
                 <span
                   className={`text-[11px] font-mono font-bold px-3 py-1.5 rounded-xl border flex items-center gap-1 transition-all ${
                     isHovered
                       ? `${p.badgeClass} scale-105 shadow-sm`
-                      : "bg-[#111420] text-slate-200 border-slate-700 group-hover:text-white"
+                      : "bg-slate-100 text-[#0F172A] border-slate-200 dark:bg-[#111420] dark:text-slate-200 dark:border-slate-700 dark:group-hover:text-white"
                   }`}
                 >
                   <span>{p.actionText}</span>

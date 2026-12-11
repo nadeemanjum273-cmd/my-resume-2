@@ -86,7 +86,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#080B11] text-slate-100 font-sans selection:bg-[#22d3ee] selection:text-black relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#F8F9FC] dark:bg-[#080B11] text-[#0F172A] dark:text-slate-100 font-sans transition-colors duration-300 selection:bg-blue-600 selection:text-white dark:selection:bg-[#22d3ee] dark:selection:text-black relative overflow-x-hidden">
       {/* 1. Dynamic Three.js Cosmic Moving Stars Background Canvas ("not remove back ground moving effect") */}
       <JugnuBackground />
 
@@ -148,14 +148,14 @@ export default function App() {
       </main>
 
       {/* 6. Clean Minimalist Enterprise Footer */}
-      <footer className="w-full bg-[#05070B] border-t border-white/10 relative z-20 py-8 mt-16">
+      <footer className="w-full bg-white/80 dark:bg-[#05070B] border-t border-slate-200/80 dark:border-white/10 backdrop-blur-md relative z-20 py-8 mt-16 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-mono text-xs text-slate-500">
+            <p className="font-mono text-xs text-[#64748B] dark:text-slate-500">
               &copy; {new Date().getFullYear()} Nadeem Anjum &bull; AI Solutions Architect &amp; Automation Specialist. All rights reserved.
             </p>
             <button
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-mono text-xs transition-all border border-white/10"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-[#0F172A] border border-slate-200 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 dark:hover:text-white dark:border-white/10 font-mono text-xs transition-all"
               onClick={scrollToTop}
             >
               <span className="uppercase text-[10px]">Back to Top</span>

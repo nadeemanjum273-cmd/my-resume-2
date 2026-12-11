@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Languages } from "lucide-react";
 import { SITE_LINKS } from "../data/portfolioConfig";
 import { PROJECTS_DATA } from "../data/projectsData";
+import { handleSpotlightMove } from "../utils/spotlight";
 
 interface Message {
   sender: "agent" | "user";
@@ -200,18 +201,21 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
 
   return (
     <section className="w-full flex flex-col gap-6" id="interactive-agent">
-      <div className="w-full shining-card p-5 sm:p-6 flex flex-col justify-between min-h-[420px]">
+      <div
+        onMouseMove={handleSpotlightMove}
+        className="w-full shining-card p-5 sm:p-6 flex flex-col justify-between min-h-[420px]"
+      >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#22d3ee]/20 text-[#22d3ee] flex items-center justify-center border border-[#22d3ee]/30">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 dark:bg-[#22d3ee]/20 dark:text-[#22d3ee] dark:border-[#22d3ee]/30 flex items-center justify-center">
               <span className="material-symbols-outlined text-[20px]">smart_toy</span>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display font-bold text-white text-base sm:text-lg">
+              <h2 className="font-display font-bold text-[#0F172A] dark:text-white text-base sm:text-lg">
                 {isUr ? "میرے کام کے بارے میں پوچھیں" : "Ask About My Work"}
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-cyan-500/10 text-[#22d3ee] border border-cyan-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200 dark:bg-cyan-500/10 dark:text-[#22d3ee] dark:border-cyan-500/30">
                 {isUr ? "گائیڈڈ سوال و جواب" : "Guided Q&A"}
               </span>
             </div>
@@ -219,14 +223,14 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
 
           <div className="flex items-center gap-2">
             {/* EN / اردو Switcher */}
-            <div className="inline-flex items-center rounded-lg border border-white/10 bg-[#080B11] p-0.5">
+            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-[#080B11] p-0.5">
               <button
                 type="button"
                 onClick={() => handleLanguageChange("en")}
                 className={`px-2 py-1 rounded-md font-mono text-[11px] font-bold transition-all ${
                   lang === "en"
-                    ? "bg-[#22d3ee] text-[#080B11]"
-                    : "text-slate-300 hover:text-white"
+                    ? "bg-[#0F172A] text-white dark:bg-[#22d3ee] dark:text-[#080B11]"
+                    : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 EN
@@ -236,8 +240,8 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
                 onClick={() => handleLanguageChange("ur")}
                 className={`px-2 py-1 rounded-md font-sans text-xs font-bold transition-all flex items-center gap-1 ${
                   lang === "ur"
-                    ? "bg-[#22d3ee] text-[#080B11]"
-                    : "text-slate-300 hover:text-white"
+                    ? "bg-[#0F172A] text-white dark:bg-[#22d3ee] dark:text-[#080B11]"
+                    : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 <Languages className="h-3 w-3" />
@@ -248,7 +252,7 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
             <button
               type="button"
               onClick={resetChat}
-              className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-mono text-xs flex items-center gap-1 transition-colors border border-white/10"
+              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#475569] hover:text-[#0F172A] border border-slate-200 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 dark:hover:text-white dark:border-white/10 font-mono text-xs flex items-center gap-1 transition-colors"
             >
               <span>&#8634;</span>
               <span>{isUr ? "ری سیٹ" : "Reset"}</span>
@@ -257,7 +261,7 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
         </div>
 
         {/* Plain Honesty Notice */}
-        <p dir={isUr ? "rtl" : "ltr"} className="pt-3 text-xs font-mono text-slate-400">
+        <p dir={isUr ? "rtl" : "ltr"} className={`relative z-10 pt-3 text-xs font-mono text-[#64748B] dark:text-slate-400 ${isUr ? "font-arabic" : ""}`}>
           {isUr
             ? "جوابات میری CV اور موجودہ پروجیکٹس کے ڈیٹا سے تیار کیے گئے ہیں۔"
             : "Answers are grounded in my CV and live project catalog."}
@@ -265,7 +269,7 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
 
         {/* Chat Stream Area */}
         <div
-          className="flex flex-col gap-4 py-4 overflow-y-auto max-h-[280px] pr-1"
+          className="relative z-10 flex flex-col gap-4 my-3 p-3 sm:p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70 dark:bg-transparent dark:border-0 dark:p-0 dark:py-4 overflow-y-auto max-h-[280px] pr-1"
           ref={chatStreamRef}
         >
           {messages.map((m, idx) => {
@@ -275,16 +279,16 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
                 {m.sender === "agent" ? (
                   <div
                     dir={msgRtl ? "rtl" : "ltr"}
-                    className="flex flex-col gap-1.5 p-4 rounded-2xl rounded-tl-sm bg-[#080B11]/90 border border-[#22d3ee]/30 shadow-md"
+                    className="flex flex-col gap-1.5 p-4 rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 shadow-sm dark:bg-[#080B11]/90 dark:border-[#22d3ee]/30 dark:shadow-md"
                   >
-                    <p className="text-slate-200 text-xs sm:text-[13px] leading-relaxed font-sans">
+                    <p className={`text-[#0F172A] dark:text-slate-200 text-xs sm:text-[13px] leading-relaxed ${msgRtl ? "font-arabic" : "font-sans"}`}>
                       {m.text}
                     </p>
                   </div>
                 ) : (
                   <div
                     dir={msgRtl ? "rtl" : "ltr"}
-                    className="self-end max-w-md p-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-[#22d3ee] to-[#38bdf8] text-[#080B11] text-xs sm:text-[13px] font-medium shadow-md"
+                    className={`self-end max-w-md p-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white dark:from-[#22d3ee] dark:to-[#38bdf8] dark:text-[#080B11] text-xs sm:text-[13px] font-medium shadow-sm dark:shadow-md ${msgRtl ? "font-arabic" : ""}`}
                   >
                     {m.text}
                   </div>
@@ -296,21 +300,21 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
           {isTyping && (
             <div
               dir={isUr ? "rtl" : "ltr"}
-              className="p-3 rounded-xl bg-[#080B11]/80 border border-[#22d3ee]/30 text-xs font-mono text-slate-400 flex items-center gap-2"
+              className="p-3 rounded-xl bg-white border border-slate-200 text-xs font-mono text-[#475569] dark:bg-[#080B11]/80 dark:border-[#22d3ee]/30 dark:text-slate-400 flex items-center gap-2"
             >
-              <span className="w-2 h-2 rounded-full bg-[#22d3ee] animate-ping"></span>
+              <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-[#22d3ee] animate-ping"></span>
               <span>{isUr ? "جواب تیار کیا جا رہا ہے..." : "Preparing answer..."}</span>
             </div>
           )}
         </div>
 
         {/* Quick Prompts Chips & Input */}
-        <div className="flex flex-col gap-3 pt-2">
+        <div className="relative z-10 flex flex-col gap-3 pt-2">
           <div
             dir={isUr ? "rtl" : "ltr"}
-            className="flex items-center gap-2 overflow-x-auto text-xs font-mono text-slate-400"
+            className="flex items-center gap-2 overflow-x-auto text-xs font-mono text-[#64748B] dark:text-slate-400"
           >
-            <span className="shrink-0 text-slate-500">
+            <span className="shrink-0 text-[#64748B] dark:text-slate-500">
               {isUr ? "فوری سوالات:" : "Try Prompts:"}
             </span>
             {quickPrompts.map((item, i) => (
@@ -318,7 +322,7 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
                 key={i}
                 type="button"
                 onClick={() => sendQuery(item.query)}
-                className="px-3 py-1 rounded-full bg-white/5 hover:bg-[#22d3ee]/20 hover:text-[#22d3ee] border border-white/10 text-slate-300 text-[11px] transition-colors whitespace-nowrap"
+                className={`px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 text-[#475569] dark:bg-white/5 dark:hover:bg-[#22d3ee]/20 dark:hover:text-[#22d3ee] dark:border-white/10 dark:text-slate-300 text-[11px] transition-colors whitespace-nowrap ${isUr ? "font-arabic" : ""}`}
               >
                 {item.label}
               </button>
@@ -337,11 +341,11 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
                   ? "ملٹی برانچ CCTV، ApplyMaster، یا سمارٹ کمرشل/ہوم/فارم AI سکیورٹی کے بارے میں پوچھیں..."
                   : "Ask about Multi-Branch CCTV, ApplyMaster, or Smart Commercial, Home & Animal Farm AI Security..."
               }
-              className="flex-1 px-4 py-2.5 rounded-xl bg-[#080B11] border border-white/10 text-slate-200 text-xs sm:text-sm font-sans focus:outline-none focus:border-[#22d3ee] transition-colors placeholder:text-slate-500"
+              className={`flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0F172A] placeholder:text-slate-400 focus:border-blue-600 dark:bg-[#080B11] dark:border-white/10 dark:text-slate-200 dark:focus:border-[#22d3ee] dark:placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none transition-colors ${isUr ? "font-arabic" : "font-sans"}`}
             />
             <button
               type="submit"
-              className="w-10 h-10 rounded-xl bg-[#22d3ee] hover:bg-[#38bdf8] text-[#080B11] flex items-center justify-center transition-all shadow-[0_0_16px_rgba(34,211,238,0.35)] shrink-0 font-bold"
+              className="w-10 h-10 rounded-xl bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-[#22d3ee] dark:hover:bg-[#38bdf8] dark:text-[#080B11] flex items-center justify-center transition-all shadow-sm dark:shadow-[0_0_16px_rgba(34,211,238,0.35)] shrink-0 font-bold active:scale-95"
               aria-label="Send query"
             >
               <span className="material-symbols-outlined text-[18px]">send</span>

@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -12,17 +12,20 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   className = "",
   delay = 0,
-  yOffset = 45,
+  yOffset = 14,
 }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const effectiveOffset = shouldReduceMotion ? 0 : Math.min(yOffset, 18);
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
+      initial={{ opacity: shouldReduceMotion ? 1 : 0, y: effectiveOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{
-        duration: 0.65,
-        delay,
-        ease: [0.22, 1, 0.36, 1], // Smooth cubic ease-out
+        duration: shouldReduceMotion ? 0 : 0.5,
+        delay: shouldReduceMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >

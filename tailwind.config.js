@@ -99,8 +99,10 @@ export default {
         "headline-lg-mobile": ["Space Grotesk", "sans-serif"],
         "headline-lg": ["Space Grotesk", "sans-serif"],
         "label-caps": ["JetBrains Mono", "monospace"],
-        sans: ["Inter", "-apple-system", "sans-serif"],
+        display: ["Plus Jakarta Sans", "Space Grotesk", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "Inter", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
+        arabic: ["Noto Sans Arabic", "Plus Jakarta Sans", "sans-serif"],
       },
       fontSize: {
         "display-hero": ["56px", { lineHeight: "64px", fontWeight: "700" }],

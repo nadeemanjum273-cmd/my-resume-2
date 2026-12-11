@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { useTheme } from "../context/ThemeContext";
 
 export const JugnuBackground: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const { isDark } = useTheme();
 
   useEffect(() => {
+    if (!isDark) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -28,11 +31,11 @@ export const JugnuBackground: React.FC = () => {
     const scales = new Float32Array(starsCount);
 
     const starColorOptions = [
-      new THREE.Color(0x2dd4bf), // Teal accent (DataCrumbs)
-      new THREE.Color(0x38bdf8), // Sky Blue
-      new THREE.Color(0x818cf8), // Indigo
-      new THREE.Color(0xffffff), // Pure Crisp White
-      new THREE.Color(0xa7f3d0), // Mint light
+      new THREE.Color(0x2dd4bf),
+      new THREE.Color(0x38bdf8),
+      new THREE.Color(0x818cf8),
+      new THREE.Color(0xffffff),
+      new THREE.Color(0xa7f3d0),
     ];
 
     for (let i = 0; i < starsCount; i++) {
@@ -51,7 +54,6 @@ export const JugnuBackground: React.FC = () => {
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-    // Star particle texture
     const canvas = document.createElement("canvas");
     canvas.width = 32;
     canvas.height = 32;
@@ -82,7 +84,6 @@ export const JugnuBackground: React.FC = () => {
     const starField = new THREE.Points(geometry, material);
     scene.add(starField);
 
-    // Constellation / network lines connecting nearby key nodes
     const clusterCount = 45;
     const clusterGeo = new THREE.BufferGeometry();
     const clusterPos = new Float32Array(clusterCount * 3);
@@ -103,7 +104,6 @@ export const JugnuBackground: React.FC = () => {
     const clusterPoints = new THREE.Points(clusterGeo, clusterMat);
     scene.add(clusterPoints);
 
-    // Mouse parallax tracking
     let mouseX = 0;
     let mouseY = 0;
     const onMouseMove = (e: MouseEvent) => {
@@ -112,7 +112,6 @@ export const JugnuBackground: React.FC = () => {
     };
     window.addEventListener("mousemove", onMouseMove);
 
-    // Window resize handler
     const onResize = () => {
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
@@ -122,7 +121,6 @@ export const JugnuBackground: React.FC = () => {
     };
     window.addEventListener("resize", onResize);
 
-    // Animation Loop
     let frameId: number;
     const clock = new THREE.Clock();
 
@@ -154,7 +152,31 @@ export const JugnuBackground: React.FC = () => {
         renderer.domElement.parentElement.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [isDark]);
+
+  if (!isDark) {
+    return (
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        {/* Subtle Architectural Dot Grid */}
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        {/* Whisper-Soft Pastel Ambient Mesh Glow at Top */}
+        <div
+          className="absolute -top-32 left-1/4 w-[700px] h-[500px] rounded-full blur-[120px]"
+          style={{ background: "rgba(37, 99, 235, 0.06)" }}
+        />
+        <div
+          className="absolute -top-20 right-1/4 w-[600px] h-[450px] rounded-full blur-[120px]"
+          style={{ background: "rgba(14, 165, 233, 0.05)" }}
+        />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -163,7 +185,7 @@ export const JugnuBackground: React.FC = () => {
         className="fixed inset-0 w-full h-full pointer-events-none z-0"
         style={{ display: "block" }}
       />
-      {/* Ambient Glow Core Blurs */}
+      {/* Ambient Glow Core Blurs (Dark Mode) */}
       <div className="fixed top-24 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px] pointer-events-none z-0" />
       <div className="fixed top-[60vh] right-10 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[160px] pointer-events-none z-0" />
       <div className="fixed bottom-10 left-1/3 w-[550px] h-[550px] bg-tertiary/10 rounded-full blur-[150px] pointer-events-none z-0" />

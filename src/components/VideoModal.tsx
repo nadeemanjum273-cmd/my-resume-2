@@ -11,22 +11,22 @@ export const VideoModal: React.FC<VideoModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center p-space-md"
+      className="fixed inset-0 z-50 bg-slate-900/45 dark:bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center p-space-md"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl bg-surface-container rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md border border-outline-variant/40"
+        className="relative w-full max-w-3xl bg-white dark:bg-surface-container rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md border border-slate-200 dark:border-outline-variant/40"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-space-xs">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
-            <span className="font-headline-sm text-headline-sm text-on-surface">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-primary animate-pulse"></span>
+            <span className="font-headline-sm text-headline-sm text-[#0F172A] dark:text-on-surface">
               60-Sec Systems Tour &bull; Nadeem Anjum
             </span>
           </div>
           <button
-            className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-error hover:text-on-error transition-colors"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 dark:bg-surface-container-highest flex items-center justify-center dark:text-on-surface dark:hover:bg-error dark:hover:text-on-error transition-colors"
             onClick={onClose}
             aria-label="Close modal"
           >

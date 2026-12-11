@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+}
+
+.dark {
   color-scheme: dark;
 }
 
@@ -13,43 +17,60 @@ body, * {
   text-rendering: optimizeLegibility;
 }
 
-/* Custom Cyber/Emerald Scrollbar */
+/* Custom Scrollbar: Clean Studio Light & Cyber Dark */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0F12;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1A222B;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0B0F12;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1A222B;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
   background: #10B981;
 }
 
-
-
-.glow-emerald {
+/* Glow utilities (Dark Mode) */
+.dark .glow-emerald {
   text-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
 }
 
-.glow-cyan {
+.dark .glow-cyan {
   text-shadow: 0 0 16px rgba(0, 242, 254, 0.6);
 }
 
-.glow-purple {
+.dark .glow-purple {
   text-shadow: 0 0 16px rgba(139, 92, 246, 0.6);
 }
 
-/* Glassmorphism Classes (DataCrumbs Style) */
+/* Glassmorphism Classes */
 .glass-panel {
-  background: rgba(13, 18, 23, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 18, 23, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -58,6 +79,12 @@ body, * {
 }
 
 .glass-panel-hover:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 12px 32px -10px rgba(37, 99, 235, 0.14);
+  transform: translateY(-2px);
+}
+
+.dark .glass-panel-hover:hover {
   border-color: rgba(16, 185, 129, 0.45);
   box-shadow: 0 12px 36px -10px rgba(16, 185, 129, 0.2);
   transform: translateY(-2px);
@@ -94,7 +121,7 @@ body, * {
   }
 }
 
-/* Infinite Marquee Moving Right to Left ("average timer") */
+/* Infinite Marquee Moving Right to Left */
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);
@@ -128,54 +155,74 @@ body, * {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
 }
 
-/* Custom Glowing Slider Handle */
+/* Custom Range Slider Handle: Studio Light & Cyber Dark */
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #22d3ee;
+  background: #2563EB;
   cursor: pointer;
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
-  border: 3px solid #080B11;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  border: 3px solid #FFFFFF;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-  box-shadow: 0 0 20px rgba(34, 211, 238, 1);
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #22d3ee;
+  background: #2563EB;
   cursor: pointer;
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
-  border: 3px solid #080B11;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  border: 3px solid #FFFFFF;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
+}
+
+.dark input[type="range"]::-webkit-slider-thumb {
+  background: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
+  border: 3px solid #080B11;
+}
+
+.dark input[type="range"]::-webkit-slider-thumb:hover {
   transform: scale(1.15);
   box-shadow: 0 0 20px rgba(34, 211, 238, 1);
 }
 
-/* Stunning Shining Card & Glowing Edges */
+.dark input[type="range"]::-moz-range-thumb {
+  background: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
+  border: 3px solid #080B11;
+}
+
+.dark input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 1);
+}
+
+/* Executive Studio Light Card (Default) & Cyber Shining Card (Dark Mode) */
 .shining-card {
   position: relative;
-  background: rgba(11, 15, 23, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
-/* Radiant Shining Edge on Top Border */
 .shining-card::before {
   content: '';
   position: absolute;
@@ -183,38 +230,91 @@ input[type="range"]::-moz-range-thumb:hover {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 0.8) 50%, transparent 100%);
-  opacity: 0.85;
-  transition: all 0.35s ease;
+  background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.25) 50%, transparent 100%);
+  opacity: 0;
+  transition: all 0.3s ease;
   pointer-events: none;
   z-index: 10;
 }
 
-/* Hover Glowing Elevation */
+/* Mouse-follow subtle spotlight sheen */
+.shining-card::after,
+.spotlight-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(37, 99, 235, 0.065),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shining-card:hover::after,
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
 .shining-card:hover {
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -12px rgba(37, 99, 235, 0.14);
+  transform: translateY(-2px);
+}
+
+.shining-card:hover::before {
+  opacity: 1;
+}
+
+/* Dark Mode Override for .shining-card */
+.dark .shining-card {
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+.dark .shining-card::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 0.8) 50%, transparent 100%);
+  opacity: 0.85;
+}
+
+.dark .shining-card::after,
+.dark .spotlight-surface::after {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 211, 238, 0.09),
+    transparent 45%
+  );
+}
+
+.dark .shining-card:hover {
   border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 18px 45px -8px rgba(0, 0, 0, 0.75), 
-              0 0 28px -2px rgba(34, 211, 238, 0.3), 
+  box-shadow: 0 18px 45px -8px rgba(0, 0, 0, 0.75),
+              0 0 28px -2px rgba(34, 211, 238, 0.3),
               inset 0 1px 0 0 rgba(34, 211, 238, 0.7);
   transform: translateY(-3px);
 }
 
-.shining-card:hover::before {
+.dark .shining-card:hover::before {
   opacity: 1;
   height: 2px;
   background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 1) 25%, rgba(168, 85, 247, 0.95) 75%, transparent 100%);
   filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.85));
 }
 
-/* Emerald Glowing Shining Card (for Success / ROI) */
+/* Emerald Card (for Success / ROI) */
 .shining-card-emerald {
   position: relative;
-  background: rgba(11, 15, 23, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(16, 185, 129, 0.3);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(16, 185, 129, 0.14);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
@@ -225,20 +325,49 @@ input[type="range"]::-moz-range-thumb:hover {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.85) 50%, transparent 100%);
-  opacity: 0.85;
-  transition: all 0.35s ease;
+  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.55) 50%, transparent 100%);
+  opacity: 0.7;
+  transition: all 0.3s ease;
   pointer-events: none;
   z-index: 10;
 }
 
 .shining-card-emerald:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.22);
+  transform: translateY(-2px);
+}
+
+.dark .shining-card-emerald {
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(16, 185, 129, 0.3);
+}
+
+.dark .shining-card-emerald::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.85) 50%, transparent 100%);
+  opacity: 0.85;
+}
+
+.dark .shining-card-emerald:hover {
   border-color: rgba(16, 185, 129, 0.65);
-  box-shadow: 0 18px 45px -8px rgba(0, 0, 0, 0.75), 
-              0 0 28px -2px rgba(16, 185, 129, 0.3), 
+  box-shadow: 0 18px 45px -8px rgba(0, 0, 0, 0.75),
+              0 0 28px -2px rgba(16, 185, 129, 0.3),
               inset 0 1px 0 0 rgba(16, 185, 129, 0.7);
   transform: translateY(-3px);
 }
 
-
-
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-left-alt {
+    animation: none !important;
+  }
+  .shining-card,
+  .shining-card-emerald,
+  .glass-panel-hover {
+    transition: none !important;
+  }
+}
