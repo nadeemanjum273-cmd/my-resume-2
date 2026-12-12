@@ -256,7 +256,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     // TODO: paste unlisted YouTube URL
     videoUrl: "",
     en: {
-      title: "Multi-Branch CCTV Dashboard Centre — Simulated RTSP Prototype",
+      title: "Multi-Branch CCTV Dashboard Centre",
       problem:
         "Multi-branch retail businesses face major operational friction when monitoring separate DVRs per shop, streaming dozens of live cameras simultaneously over limited store internet bandwidth, and quickly spotting offline or disconnected cameras.",
       solution:
