@@ -239,8 +239,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     iconName: "Video",
     accent: "sky",
     categories: ["cctv", "automation"],
-    statusBadge: "Live Working Demo / Interactive Prototype",
-    statusBadgeUr: "لائیو ورکنگ ڈیمو / انٹرایکٹو پروٹوٹائپ",
+    statusBadge: "",
+    statusBadgeUr: "",
     liveDemoUrl: "https://multi-branch-camera-dashboard.vercel.app/",
     demoLinks: [
       {
