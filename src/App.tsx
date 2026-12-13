@@ -29,11 +29,15 @@ function getDemoFromPath(pathname: string): ProjectDemoId | null {
 export default function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [activeDemo, setActiveDemo] = useState<ProjectDemoId | null>(() =>
     getDemoFromPath(window.location.pathname)
   );
 
   useEffect(() => {
+    if (window.location.hash === "#interactive-agent") {
+      setAssistantOpen(true);
+    }
     const handlePopState = () => {
       setActiveDemo(getDemoFromPath(window.location.pathname));
     };
@@ -99,27 +103,33 @@ export default function App() {
         onClose={() => setVideoModalOpen(false)}
       />
 
-      {/* 4. Streamlined Fixed Header matching Screenshot 1 */}
-      <Navbar onTriggerToast={triggerToast} />
+      {/* 4. Streamlined Fixed Header */}
+      <Navbar
+        onTriggerToast={triggerToast}
+        onOpenAssistant={() => setAssistantOpen(true)}
+      />
 
-      {/* 5. Main Content Wrapper */}
+      {/* 5. Floating Emerald AI Assistant */}
+      <PocSimulator
+        isOpen={assistantOpen}
+        onOpenChange={setAssistantOpen}
+        onTriggerToast={triggerToast}
+      />
+
+      {/* 6. Main Content Wrapper */}
       <main className="w-full pt-20 bg-transparent">
         <div className="flex flex-col w-full relative">
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-24 sm:gap-28">
-            {/* 1. Hero & Profile Showcase (Screenshot 1: 0048jpg profile) */}
+            {/* 1. Hero & Profile Showcase */}
             <ScrollReveal yOffset={30}>
               <Hero
                 onTriggerToast={triggerToast}
                 onOpenVideoModal={() => setVideoModalOpen(true)}
+                onOpenAssistant={() => setAssistantOpen(true)}
               />
             </ScrollReveal>
 
-            {/* 2. Interactive AI Agent & RAG Demo Console (Screenshot 4: My Portfolio Assistant) */}
-            <ScrollReveal yOffset={45}>
-              <PocSimulator onTriggerToast={triggerToast} />
-            </ScrollReveal>
-
-            {/* 3. Curated Production Deployments (Screenshot 5: 3-column bento) */}
+            {/* 2. Curated Production Deployments */}
             <ScrollReveal yOffset={45}>
               <Projects navigateTo={navigateTo} />
             </ScrollReveal>

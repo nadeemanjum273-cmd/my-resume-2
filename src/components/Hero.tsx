@@ -6,9 +6,14 @@ import { handleSpotlightMove } from "../utils/spotlight";
 interface HeroProps {
   onTriggerToast?: (msg: string) => void;
   onOpenVideoModal?: () => void;
+  onOpenAssistant?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onTriggerToast, onOpenVideoModal }) => {
+export const Hero: React.FC<HeroProps> = ({
+  onTriggerToast,
+  onOpenVideoModal,
+  onOpenAssistant,
+}) => {
   return (
     <section className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-4" id="hero">
       {/* Left Column (7 Cols) */}
@@ -79,6 +84,10 @@ export const Hero: React.FC<HeroProps> = ({ onTriggerToast, onOpenVideoModal }) 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-sans dark:font-mono text-[#64748B] dark:text-slate-400">
           <a
             href="#interactive-agent"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenAssistant?.();
+            }}
             className="inline-flex items-center gap-1.5 text-[#475569] hover:text-blue-600 dark:text-slate-300 dark:hover:text-[#22d3ee] transition-colors underline underline-offset-4 decoration-slate-300 dark:decoration-white/20 hover:decoration-blue-600 dark:hover:decoration-[#22d3ee]"
           >
             <MessageSquareText className="w-3.5 h-3.5 text-blue-600 dark:text-[#22d3ee]" />

@@ -4,9 +4,10 @@ import { useTheme } from "../context/ThemeContext";
 
 interface NavbarProps {
   onTriggerToast?: (msg: string) => void;
+  onOpenAssistant?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenAssistant }) => {
   const [activeSection, setActiveSection] = useState("about");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isDark, toggleTheme } = useTheme();
@@ -99,7 +100,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
               <a
                 key={link.id}
                 href={link.href}
-                onClick={() => setActiveSection(link.id)}
+                onClick={(e) => {
+                  setActiveSection(link.id);
+                  if (link.isAssistant) {
+                    e.preventDefault();
+                    onOpenAssistant?.();
+                  }
+                }}
                 className={`relative py-1 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap text-[13px] font-sans dark:font-mono dark:text-xs ${
                   link.isAssistant
                     ? "text-blue-600 dark:text-[#22d3ee] font-semibold"
@@ -175,9 +182,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <a
               key={link.id}
               href={link.href}
-              onClick={() => {
+              onClick={(e) => {
                 setActiveSection(link.id);
                 setMobileMenuOpen(false);
+                if (link.isAssistant) {
+                  e.preventDefault();
+                  onOpenAssistant?.();
+                }
               }}
               className={`px-3 py-2 rounded-lg text-xs font-sans dark:font-mono transition-colors flex items-center justify-between ${
                 activeSection === link.id

@@ -1,8 +1,44 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Languages } from "lucide-react";
+import { Languages, RotateCcw, Send, X } from "lucide-react";
 import { SITE_LINKS } from "../data/portfolioConfig";
 import { PROJECTS_DATA } from "../data/projectsData";
-import { handleSpotlightMove } from "../utils/spotlight";
+
+const BlinkingBotAvatar: React.FC = () => (
+  <svg
+    viewBox="0 0 36 36"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="w-6 h-6"
+    aria-hidden="true"
+  >
+    {/* Antenna */}
+    <line x1="18" y1="3" x2="18" y2="7.5" stroke="#BAE6FD" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="18" cy="2.8" r="1.8" fill="#7DD3FC" />
+    {/* Head */}
+    <rect
+      x="5"
+      y="7.5"
+      width="26"
+      height="22"
+      rx="7"
+      fill="#0369A1"
+      stroke="#BAE6FD"
+      strokeWidth="1.6"
+    />
+    {/* Visor */}
+    <rect x="8.5" y="12" width="19" height="12" rx="4" fill="#0C4A6E" />
+    {/* Blinking Eyes */}
+    <ellipse cx="14" cy="17.5" rx="2.1" ry="2.6" fill="#7DD3FC" className="bot-eye-blink" />
+    <ellipse cx="22" cy="17.5" rx="2.1" ry="2.6" fill="#7DD3FC" className="bot-eye-blink" />
+    {/* Subtle Smile */}
+    <path
+      d="M15.2 21.5C16.2 22.4 19.8 22.4 20.8 21.5"
+      stroke="#38BDF8"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+  </svg>
+);
 
 interface Message {
   sender: "agent" | "user";
@@ -11,9 +47,26 @@ interface Message {
 
 interface PocSimulatorProps {
   onTriggerToast?: (msg: string) => void;
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) => {
+export const PocSimulator: React.FC<PocSimulatorProps> = ({
+  onTriggerToast,
+  isOpen: controlledOpen,
+  onOpenChange,
+}) => {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
+
+  const setOpen = (next: boolean) => {
+    if (onOpenChange) {
+      onOpenChange(next);
+    } else {
+      setInternalOpen(next);
+    }
+  };
+
   const [lang, setLang] = useState<"en" | "ur">("en");
   const isUr = lang === "ur";
 
@@ -30,12 +83,25 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
   const [isTyping, setIsTyping] = useState(false);
 
   const chatStreamRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (chatStreamRef.current) {
       chatStreamRef.current.scrollTop = chatStreamRef.current.scrollHeight;
     }
-  }, [messages, isTyping]);
+  }, [messages, isTyping, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 120);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleOpenEvent = () => setOpen(true);
+    window.addEventListener("portfolio:open-assistant", handleOpenEvent);
+    return () => window.removeEventListener("portfolio:open-assistant", handleOpenEvent);
+  }, []);
 
   const handleLanguageChange = (nextLang: "en" | "ur") => {
     setLang(nextLang);
@@ -139,12 +205,12 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
     ) {
       return ur
         ? "پروجیکٹ کے مطابق PKR میں لاگت: ApplyMaster (PKR 7,500–25,000)، ملٹی برانچ CCTV ڈیش بورڈ (PKR 20,000–65,000)، کیمرہ AI سیکیورٹی (PKR 15,000 سے شروع)، اور کسٹم AI/ML پروڈکشن بلڈز (PKR 25,000–95,000+)۔ ہر پروجیکٹ کارڈ کے اندر اپنا کیلکولیٹر موجود ہے۔"
-        : "PKR setup estimates vary by solution: ApplyMaster (PKR 7,500–25,000), Multi-Branch CCTV Dashboard (PKR 20,000–65,000), AI Camera Security (from PKR 15,000), and Custom AI/ML builds (PKR 25,000–95,000+). Open any project card above to use its dedicated Cost Calculator.";
+        : "PKR setup estimates vary by solution: ApplyMaster (PKR 7,500–25,000), Multi-Branch CCTV Dashboard (PKR 20,000–65,000), AI Camera Security (from PKR 15,000), and Custom AI/ML builds (PKR 25,000–95,000+). Open any project card on the page to use its dedicated Cost Calculator.";
     }
 
     return ur
-      ? "ندیم انجم ملٹی برانچ CCTV ڈیش بورڈز، اردو/انگریزی RAG چیٹ بوٹس، کمپیوٹر وژن اور بزنس آٹومیشن سسٹمز بناتے ہیں۔ کسی بھی پروجیکٹ کی تفصیل، ویڈیو یا PKR لاگت جاننے کے لیے اوپر پروجیکٹ کارڈ پر کلک کریں۔"
-      : "Nadeem specializes in Multi-Branch CCTV Dashboards, Urdu/English RAG chatbots, Computer Vision, and custom AI automation workflows. Click any project card above to view its bilingual overview, video, GitHub code, and cost calculator.";
+      ? "ندیم انجم ملٹی برانچ CCTV ڈیش بورڈز، اردو/انگریزی RAG چیٹ بوٹس، کمپیوٹر وژن اور بزنس آٹومیشن سسٹمز بناتے ہیں۔ کسی بھی پروجیکٹ کی تفصیل، ویڈیو یا PKR لاگت جاننے کے لیے پروجیکٹ کارڈ پر کلک کریں۔"
+      : "Nadeem specializes in Multi-Branch CCTV Dashboards, Urdu/English RAG chatbots, Computer Vision, and custom AI automation workflows. Click any project card on the page to view its bilingual overview, video, GitHub code, and cost calculator.";
   };
 
   const sendQuery = (query: string) => {
@@ -169,7 +235,7 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
       if (onTriggerToast) {
         onTriggerToast(isUr ? "جواب لوڈ ہو گیا!" : "Answer loaded!");
       }
-    }, 450);
+    }, 400);
   };
 
   const handleAgentSubmit = (e: React.FormEvent) => {
@@ -181,178 +247,178 @@ export const PocSimulator: React.FC<PocSimulatorProps> = ({ onTriggerToast }) =>
     setMessages([getWelcomeMessage(lang)]);
   };
 
-  const quickPrompts = isUr
-    ? [
-        { label: "ملٹی برانچ CCTV؟", query: "ملٹی برانچ CCTV ڈیش بورڈ کی تفصیل بتائیں" },
-        { label: "ApplyMaster؟", query: "ApplyMaster پروجیکٹ کیا کرتا ہے؟" },
-        {
-          label: "سمارٹ کمرشل، ہوم اور اینیمل فارم AI سکیورٹی؟",
-          query: "سمارٹ کمرشل، ہوم اور اینیمل فارم AI سکیورٹی کیسے کام کرتی ہے؟",
-        },
-      ]
-    : [
-        { label: "Multi-Branch CCTV?", query: "Tell me about the Multi-Branch CCTV Command Center" },
-        { label: "ApplyMaster?", query: "What does ApplyMaster do?" },
-        {
-          label: "Smart Commercial, Home & Animal Farm AI Security",
-          query: "Explain Smart Commercial, Home & Animal Farm AI Security",
-        },
-      ];
-
   return (
-    <section className="w-full flex flex-col gap-6" id="interactive-agent">
-      <div
-        onMouseMove={handleSpotlightMove}
-        className="w-full shining-card p-5 sm:p-6 flex flex-col justify-between min-h-[420px]"
-      >
-        {/* Header */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80 dark:border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 dark:bg-[#22d3ee]/20 dark:text-[#22d3ee] dark:border-[#22d3ee]/30 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]">smart_toy</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display font-bold text-[#0F172A] dark:text-white text-base sm:text-lg">
-                {isUr ? "میرے کام کے بارے میں پوچھیں" : "Ask About My Work"}
-              </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200 dark:bg-cyan-500/10 dark:text-[#22d3ee] dark:border-cyan-500/30">
-                {isUr ? "گائیڈڈ سوال و جواب" : "Guided Q&A"}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {/* EN / اردو Switcher */}
-            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-[#080B11] p-0.5">
-              <button
-                type="button"
-                onClick={() => handleLanguageChange("en")}
-                className={`px-2 py-1 rounded-md font-mono text-[11px] font-bold transition-all ${
-                  lang === "en"
-                    ? "bg-[#0F172A] text-white dark:bg-[#22d3ee] dark:text-[#080B11]"
-                    : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLanguageChange("ur")}
-                className={`px-2 py-1 rounded-md font-sans text-xs font-bold transition-all flex items-center gap-1 ${
-                  lang === "ur"
-                    ? "bg-[#0F172A] text-white dark:bg-[#22d3ee] dark:text-[#080B11]"
-                    : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-                }`}
-              >
-                <Languages className="h-3 w-3" />
-                <span>اردو</span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={resetChat}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#475569] hover:text-[#0F172A] border border-slate-200 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-300 dark:hover:text-white dark:border-white/10 font-mono text-xs flex items-center gap-1 transition-colors"
-            >
-              <span>&#8634;</span>
-              <span>{isUr ? "ری سیٹ" : "Reset"}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Plain Honesty Notice */}
-        <p dir={isUr ? "rtl" : "ltr"} className={`relative z-10 pt-3 text-xs font-mono text-[#64748B] dark:text-slate-400 ${isUr ? "font-arabic" : ""}`}>
-          {isUr
-            ? "جوابات میری CV اور موجودہ پروجیکٹس کے ڈیٹا سے تیار کیے گئے ہیں۔"
-            : "Answers are grounded in my CV and live project catalog."}
-        </p>
-
-        {/* Chat Stream Area */}
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
+      {/* Interactive Floating Chat Window */}
+      {isOpen && (
         <div
-          className="relative z-10 flex flex-col gap-4 my-3 p-3 sm:p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70 dark:bg-transparent dark:border-0 dark:p-0 dark:py-4 overflow-y-auto max-h-[280px] pr-1"
-          ref={chatStreamRef}
+          role="dialog"
+          aria-label={isUr ? "میرے کام کے بارے میں پوچھیں" : "Ask About My Work"}
+          className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[75vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl border border-sky-400/35 dark:border-sky-400/30 bg-white dark:bg-slate-950"
         >
-          {messages.map((m, idx) => {
-            const msgRtl = /[\u0600-\u06FF]/.test(m.text);
-            return (
-              <div key={idx} className="flex flex-col gap-1.5">
-                {m.sender === "agent" ? (
-                  <div
-                    dir={msgRtl ? "rtl" : "ltr"}
-                    className="flex flex-col gap-1.5 p-4 rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 shadow-sm dark:bg-[#080B11]/90 dark:border-[#22d3ee]/30 dark:shadow-md"
-                  >
-                    <p className={`text-[#0F172A] dark:text-slate-200 text-xs sm:text-[13px] leading-relaxed ${msgRtl ? "font-arabic" : "font-sans"}`}>
-                      {m.text}
-                    </p>
-                  </div>
-                ) : (
-                  <div
-                    dir={msgRtl ? "rtl" : "ltr"}
-                    className={`self-end max-w-md p-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white dark:from-[#22d3ee] dark:to-[#38bdf8] dark:text-[#080B11] text-xs sm:text-[13px] font-medium shadow-sm dark:shadow-md ${msgRtl ? "font-arabic" : ""}`}
-                  >
-                    {m.text}
-                  </div>
-                )}
+          {/* Sky / Light Blue Header (shrink-0) */}
+          <div className="shrink-0 bg-gradient-to-r from-sky-500 via-sky-600 to-blue-600 text-white px-4 py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+                <BlinkingBotAvatar />
               </div>
-            );
-          })}
-
-          {isTyping && (
-            <div
-              dir={isUr ? "rtl" : "ltr"}
-              className="p-3 rounded-xl bg-white border border-slate-200 text-xs font-mono text-[#475569] dark:bg-[#080B11]/80 dark:border-[#22d3ee]/30 dark:text-slate-400 flex items-center gap-2"
-            >
-              <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-[#22d3ee] animate-ping"></span>
-              <span>{isUr ? "جواب تیار کیا جا رہا ہے..." : "Preparing answer..."}</span>
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-sky-100 animate-pulse shrink-0" />
+                <h2 className={`font-display font-bold text-sm leading-tight truncate ${isUr ? "font-arabic" : ""}`}>
+                  {isUr ? "میرے کام کے بارے میں پوچھیں" : "Ask About My Work"}
+                </h2>
+              </div>
             </div>
-          )}
-        </div>
 
-        {/* Quick Prompts Chips & Input */}
-        <div className="relative z-10 flex flex-col gap-3 pt-2">
-          <div
-            dir={isUr ? "rtl" : "ltr"}
-            className="flex items-center gap-2 overflow-x-auto text-xs font-mono text-[#64748B] dark:text-slate-400"
-          >
-            <span className="shrink-0 text-[#64748B] dark:text-slate-500">
-              {isUr ? "فوری سوالات:" : "Try Prompts:"}
-            </span>
-            {quickPrompts.map((item, i) => (
+            <div className="flex items-center gap-1.5 shrink-0">
+              {/* EN | اردو Toggle */}
+              <div className="inline-flex items-center rounded-lg border border-white/20 bg-black/15 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => handleLanguageChange("en")}
+                  className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold transition-all ${
+                    lang === "en"
+                      ? "bg-white text-sky-700 shadow-sm"
+                      : "text-sky-100 hover:text-white"
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLanguageChange("ur")}
+                  className={`px-2 py-0.5 rounded-md font-sans text-[11px] font-bold transition-all flex items-center gap-1 ${
+                    lang === "ur"
+                      ? "bg-white text-sky-700 shadow-sm"
+                      : "text-sky-100 hover:text-white"
+                  }`}
+                >
+                  <Languages className="h-3 w-3" />
+                  <span>اردو</span>
+                </button>
+              </div>
+
               <button
-                key={i}
                 type="button"
-                onClick={() => sendQuery(item.query)}
-                className={`px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 text-[#475569] dark:bg-white/5 dark:hover:bg-[#22d3ee]/20 dark:hover:text-[#22d3ee] dark:border-white/10 dark:text-slate-300 text-[11px] transition-colors whitespace-nowrap ${isUr ? "font-arabic" : ""}`}
+                onClick={resetChat}
+                title={isUr ? "ری سیٹ" : "Reset"}
+                aria-label={isUr ? "ری سیٹ" : "Reset chat"}
+                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
               >
-                {item.label}
+                <RotateCcw className="w-3.5 h-3.5" />
               </button>
-            ))}
+
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close AI Assistant"
+                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
-          {/* Input Form */}
-          <form onSubmit={handleAgentSubmit} className="flex items-center gap-2">
-            <input
-              type="text"
-              dir={isUr ? "rtl" : "ltr"}
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder={
-                isUr
-                  ? "ملٹی برانچ CCTV، ApplyMaster، یا سمارٹ کمرشل/ہوم/فارم AI سکیورٹی کے بارے میں پوچھیں..."
-                  : "Ask about Multi-Branch CCTV, ApplyMaster, or Smart Commercial, Home & Animal Farm AI Security..."
-              }
-              className={`flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-[#0F172A] placeholder:text-slate-400 focus:border-blue-600 dark:bg-[#080B11] dark:border-white/10 dark:text-slate-200 dark:focus:border-[#22d3ee] dark:placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none transition-colors ${isUr ? "font-arabic" : "font-sans"}`}
-            />
-            <button
-              type="submit"
-              className="w-10 h-10 rounded-xl bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-[#22d3ee] dark:hover:bg-[#38bdf8] dark:text-[#080B11] flex items-center justify-center transition-all shadow-sm dark:shadow-[0_0_16px_rgba(34,211,238,0.35)] shrink-0 font-bold active:scale-95"
-              aria-label="Send query"
-            >
-              <span className="material-symbols-outlined text-[18px]">send</span>
-            </button>
-          </form>
+          {/* Interactive Body (flex-1 overflow-y-auto) */}
+          <div
+            ref={chatStreamRef}
+            className="flex-1 min-h-0 overflow-y-auto bg-slate-50/90 dark:bg-slate-950/90 p-3.5 sm:p-4 flex flex-col gap-3"
+          >
+            {messages.map((m, idx) => {
+              const msgRtl = /[\u0600-\u06FF]/.test(m.text);
+              return (
+                <div key={idx} className="flex flex-col gap-1">
+                  {m.sender === "agent" ? (
+                    <div
+                      dir={msgRtl ? "rtl" : "ltr"}
+                      className="p-3.5 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-900 border border-sky-400/25 shadow-sm"
+                    >
+                      <p
+                        className={`text-[#0F172A] dark:text-slate-100 text-xs sm:text-[13px] leading-relaxed ${
+                          msgRtl ? "font-arabic" : "font-sans"
+                        }`}
+                      >
+                        {m.text}
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      dir={msgRtl ? "rtl" : "ltr"}
+                      className={`self-end max-w-[85%] p-3 rounded-2xl rounded-tr-sm bg-sky-500 text-white text-xs sm:text-[13px] font-medium shadow-sm ${
+                        msgRtl ? "font-arabic" : "font-sans"
+                      }`}
+                    >
+                      {m.text}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {isTyping && (
+              <div
+                dir={isUr ? "rtl" : "ltr"}
+                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-sky-400/25 text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-2"
+              >
+                <span className="w-2 h-2 rounded-full bg-sky-500 animate-ping" />
+                <span>{isUr ? "جواب تیار کیا جا رہا ہے..." : "Preparing answer..."}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Input Bar (shrink-0) */}
+          <div className="shrink-0 bg-white dark:bg-slate-950 border-t border-slate-200/80 dark:border-white/10 p-3">
+            <form onSubmit={handleAgentSubmit} className="flex items-center gap-2">
+              <input
+                ref={inputRef}
+                type="text"
+                dir={isUr ? "rtl" : "ltr"}
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder={
+                  isUr
+                    ? "پروجیکٹس یا قیمت کے بارے میں پوچھیں..."
+                    : "Ask about CCTV, ApplyMaster, AI Security..."
+                }
+                className={`flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[#0F172A] placeholder:text-slate-400 focus:bg-white focus:border-sky-500 dark:bg-slate-900 dark:border-white/10 dark:text-slate-100 dark:focus:border-sky-400 dark:placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none transition-colors ${
+                  isUr ? "font-arabic" : "font-sans"
+                }`}
+              />
+              <button
+                type="submit"
+                className="w-9 h-9 rounded-xl bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center transition-all shadow-sm active:scale-95 shrink-0"
+                aria-label="Send query"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
-    </section>
+      )}
+
+      {/* Floating Light-Blue Command Bar FAB Trigger */}
+      <button
+        type="button"
+        onClick={() => setOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? "Minimize AI Assistant" : "Open AI Assistant"}
+        className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-gradient-to-r from-sky-400 via-sky-500 to-blue-500 text-white font-sans font-semibold text-xs sm:text-sm shadow-[0_8px_28px_rgba(56,189,248,0.45)] hover:shadow-[0_12px_34px_rgba(56,189,248,0.65)] border border-sky-300/60 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+      >
+        {isOpen ? (
+          <span className="flex items-center justify-center w-6 h-6 rounded-md bg-white/20 border border-white/30 text-white">
+            <X className="w-3.5 h-3.5" />
+          </span>
+        ) : (
+          <span className="flex items-end gap-0.5 h-4 px-1.5 py-1 rounded-md bg-white/20 border border-white/30">
+            <span className="w-0.5 h-2.5 bg-white rounded-full eq-1" />
+            <span className="w-0.5 h-3 bg-sky-100 rounded-full eq-2" />
+            <span className="w-0.5 h-2 bg-white rounded-full eq-3" />
+          </span>
+        )}
+        <span className={`tracking-tight whitespace-nowrap ${isUr ? "font-arabic" : ""}`}>
+          {isUr ? "AI مدد" : "Ask AI"}
+        </span>
+      </button>
+    </div>
   );
 };
