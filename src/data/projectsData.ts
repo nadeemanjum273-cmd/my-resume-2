@@ -104,6 +104,8 @@ export interface ProjectItem {
   githubLabel?: string;
   ctaLabel?: string;
   videoUrl: string;
+  demoVideoUrl?: string;
+  demoVideoEmbedUrl?: string;
   keyResult?: string;
   keyResultUr?: string;
   en: ProjectLocalizedContent;
@@ -253,8 +255,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     githubUrl: "https://github.com/nadeemanjum273-cmd/Multi-Branch-camera-Dashboard",
     githubLabel: "View Source Code",
     ctaLabel: "Request Custom Setup",
-    // TODO: paste unlisted YouTube URL
-    videoUrl: "",
+    videoUrl: "https://youtu.be/X059PEPG5gQ?si=fMpSKZXZmP5Flpw1",
+    demoVideoUrl: "https://youtu.be/X059PEPG5gQ?si=fMpSKZXZmP5Flpw1",
+    demoVideoEmbedUrl: "https://www.youtube-nocookie.com/embed/X059PEPG5gQ?rel=0&modestbranding=1",
     en: {
       title: "Multi-Branch CCTV Dashboard Centre",
       problem:

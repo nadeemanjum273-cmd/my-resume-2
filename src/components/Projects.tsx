@@ -183,7 +183,13 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
 
   const isUr = modalLang === "ur";
   const localized = selectedProject ? selectedProject[modalLang] : null;
-  const embeddedVideo = selectedProject ? parseEmbedVideo(selectedProject.videoUrl) : null;
+  const embeddedVideo = selectedProject
+    ? selectedProject.demoVideoEmbedUrl
+      ? { kind: "iframe" as const, src: selectedProject.demoVideoEmbedUrl }
+      : parseEmbedVideo(selectedProject.videoUrl)
+    : null;
+  const externalVideoUrl =
+    selectedProject?.demoVideoUrl || selectedProject?.videoUrl || "";
 
   return (
     <section className="w-full flex flex-col gap-8" id="deployments">
@@ -499,25 +505,40 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
                 )}
 
                 {modalTab === "video" && (
-                  <div dir={isUr ? "rtl" : "ltr"} className={`flex flex-col gap-4 ${isUr ? "font-arabic" : ""}`}>
+                  <div dir={isUr ? "rtl" : "ltr"} className={`flex flex-col gap-3 ${isUr ? "font-arabic" : ""}`}>
                     {embeddedVideo ? (
-                      <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-black aspect-video">
-                        {embeddedVideo.kind === "video" ? (
-                          <video
-                            src={embeddedVideo.src}
-                            controls
-                            className="h-full w-full object-contain"
-                          />
-                        ) : (
-                          <iframe
-                            src={embeddedVideo.src}
-                            title={`${localized.title} Demo Video`}
-                            className="h-full w-full"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
+                      <>
+                        <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-black aspect-video w-full">
+                          {embeddedVideo.kind === "video" ? (
+                            <video
+                              src={embeddedVideo.src}
+                              controls
+                              className="h-full w-full object-contain"
+                            />
+                          ) : (
+                            <iframe
+                              src={embeddedVideo.src}
+                              title={`${localized.title} Demo Video`}
+                              loading="lazy"
+                              className="h-full w-full"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            />
+                          )}
+                        </div>
+                        {externalVideoUrl && (
+                          <div className="flex items-center justify-end">
+                            <a
+                              href={externalVideoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-blue-600 hover:text-indigo-600 dark:text-[#22d3ee] dark:hover:text-[#38bdf8] transition-colors"
+                            >
+                              <span>{isUr ? "یوٹیوب پر کھولیں ↗" : "Open on YouTube ↗"}</span>
+                            </a>
+                          </div>
                         )}
-                      </div>
+                      </>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-blue-300 bg-slate-50 dark:border-cyan-400/35 dark:bg-[#080B11]/80 p-8 text-center">
                         <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-600 dark:border-cyan-400/30 dark:bg-cyan-500/10 dark:text-cyan-300">
@@ -549,7 +570,10 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
               </div>
 
               {/* 4. Footer Action Buttons (shrink-0) */}
-              <div className="shrink-0 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 px-6 py-4 border-t border-slate-200/80 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#080B11]/50">
+              <div
+                dir={isUr ? "rtl" : "ltr"}
+                className={`shrink-0 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 px-6 py-4 border-t border-slate-200/80 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#080B11]/50 ${isUr ? "font-arabic" : ""}`}
+              >
                 {selectedProject.demoLinks?.map((link, idx) => {
                   const isPrimary = link.variant !== "secondary";
                   return (
@@ -560,8 +584,8 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
                       rel="noopener noreferrer"
                       className={
                         isPrimary
-                          ? "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-gradient-to-r dark:from-[#22d3ee] dark:to-[#38bdf8] dark:hover:from-[#38bdf8] dark:hover:to-[#22d3ee] dark:text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-sm dark:shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
-                          : "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-200 dark:bg-[#080B11] dark:hover:bg-white/10 dark:text-[#22d3ee] dark:border-[#22d3ee]/40 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
+                          ? "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-gradient-to-r dark:from-[#22d3ee] dark:to-[#38bdf8] dark:hover:from-[#38bdf8] dark:hover:to-[#22d3ee] dark:text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-sm dark:shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2 whitespace-nowrap"
+                          : "w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-200 dark:bg-[#080B11] dark:hover:bg-white/10 dark:text-[#22d3ee] dark:border-[#22d3ee]/40 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                       }
                     >
                       <span>{isUr ? link.labelUr ?? link.label : link.label}</span>
@@ -575,11 +599,28 @@ export const Projects: React.FC<ProjectsProps> = ({ navigateTo }) => {
                     href={selectedProject.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-gradient-to-r dark:from-[#22d3ee] dark:to-[#38bdf8] dark:hover:from-[#38bdf8] dark:hover:to-[#22d3ee] dark:text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-sm dark:shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto flex-1 py-2.5 px-5 rounded-full bg-[#0F172A] hover:bg-indigo-600 text-white dark:bg-gradient-to-r dark:from-[#22d3ee] dark:to-[#38bdf8] dark:hover:from-[#38bdf8] dark:hover:to-[#22d3ee] dark:text-[#080B11] font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-sm dark:shadow-[0_0_20px_rgba(34,211,238,0.35)] flex items-center justify-center gap-2 whitespace-nowrap"
                   >
                     <span>{isUr ? "لائیو ڈیمو کھولیں" : "Launch Live Demo"}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                   </a>
+                )}
+
+                {embeddedVideo && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalTab((prev) => (prev === "video" ? "overview" : "video"))
+                    }
+                    className={`w-full sm:w-auto px-5 py-2.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 whitespace-nowrap border ${
+                      modalTab === "video"
+                        ? "bg-blue-600 text-white border-blue-600 dark:bg-[#22d3ee] dark:text-[#080B11] dark:border-[#22d3ee]"
+                        : "bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200 dark:bg-[#22d3ee]/15 dark:hover:bg-[#22d3ee]/25 dark:text-[#22d3ee] dark:border-[#22d3ee]/40"
+                    }`}
+                  >
+                    <PlayCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{isUr ? "ڈیمو ویڈیو دیکھیں" : "Watch Demo Video"}</span>
+                  </button>
                 )}
 
                 {selectedProject.demoPath && (
